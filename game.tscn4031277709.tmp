@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3 uid="uid://dngdqbs061dld"]
+
+[ext_resource type="Script" uid="uid://dddlc1rcrifkd" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://cx7spkdk6136p" path="res://scene/player/player.tscn" id="3_fc0e3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_usde4"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8xedm"]
+sky_material = SubResource("ProceduralSkyMaterial_usde4")
+
+[sub_resource type="Environment" id="Environment_pw1yp"]
+background_mode = 2
+sky = SubResource("Sky_8xedm")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w54c8"]
+albedo_color = Color(9.62615e-08, 0.46040297, 0.22713444, 1)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_80nbo")
+player_scene = ExtResource("3_fc0e3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pw1yp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Playground" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Playground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1995, 0)
+use_collision = true
+size = Vector3(20, 0.001, 20)
+material = SubResource("StandardMaterial3D_w54c8")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, -2.1855694e-08, -5.856215e-09, 2.1855694e-08, 0.86602545, 0.49999997, -5.856215e-09, -0.49999997, 0.86602545, 1.3471842, 6.432455, 13.418729)
+fov = 55.385002
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Host" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "HOST"
+
+[node name="Join" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "JOIN"
+
+[node name="Game" type="Node3D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://cx7spkdk6136p")
+spawn_path = NodePath("..")
+
+[connection signal="pressed" from="Control/VBoxContainer/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Join" to="." method="_on_join_pressed"]
